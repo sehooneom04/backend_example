@@ -10,4 +10,5 @@ import com.example.demo.user.dto.request.ChangeEmailRequestDto;
 
 public interface UserService {
         ResponseEntity<? super AddUserResponseDto> addUser(AddUserRequestDto dto);
+        ResponseEntity<? super ChangeEmailResponseDto> changeEmail(ChangeEmailRequestDto dto);
 }

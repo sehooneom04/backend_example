@@ -7,6 +7,9 @@ import lombok.RequiredArgsConstructor;
 
 import com.example.demo.user.dto.request.AddUserRequestDto;
 import com.example.demo.user.dto.response.AddUserResponseDto;
+import com.example.demo.user.dto.request.ChangeEmailRequestDto;
+import com.example.demo.user.dto.response.ChangeEmailResponseDto;
+
 import com.example.demo.user.entity.UserEntity;
 import com.example.demo.user.repository.UserRepository;
 import com.example.demo.user.service.UserService;
@@ -40,5 +43,20 @@ public class UserServiceImplement implements UserService{
         return AddUserResponseDto.success();
     }
 
-
+    @Override
+    public ResponseEntity<? super ChangeEmailResponseDto> changeEmail(ChangeEmailRequestDto dto) {
+        String name = dto.getName();
+        UserEntity userEntity = userRepository.findByName(name);
+        if(userEntity == null) {
+            return ResponseDto.badRequest();
+        }
+        try {
+            userEntity.setEmail(dto.getEmail());
+            userRepository.save(userEntity);
+        } catch (Exception e) {
+            e.printStackTrace();
+            return ResponseDto.databaseError();
+        }
+        return ChangeEmailResponseDto.success();
+    }
 }

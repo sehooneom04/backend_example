@@ -8,6 +8,8 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.demo.user.dto.response.AddUserResponseDto;
 import com.example.demo.user.dto.request.AddUserRequestDto;
+import com.example.demo.user.dto.request.ChangeEmailRequestDto;
+import com.example.demo.user.dto.response.ChangeEmailResponseDto;
 import com.example.demo.user.service.UserService;
 
 import jakarta.validation.Valid;
@@ -25,6 +27,14 @@ public class UserController {
         @RequestBody @Valid AddUserRequestDto requestBody
     ) {
         ResponseEntity<? super AddUserResponseDto> response = userService.addUser(requestBody);
+        return response;
+    }
+
+    @PostMapping("/change-email")
+    public ResponseEntity<? super ChangeEmailResponseDto> changeEmail (
+        @RequestBody @Valid ChangeEmailRequestDto requestBody
+    ) {
+        ResponseEntity<? super ChangeEmailResponseDto> response = userService.changeEmail(requestBody);
         return response;
     }
     
